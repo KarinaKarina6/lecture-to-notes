@@ -52,7 +52,10 @@ def main() -> int:
         logger.exception("Необработанная ошибка пайплайна")
         return 1
 
-    logger.info("Готово: транскрипт -> %s, конспект -> %s", txt_path, notes_path)
+    if cfg.get("summarize", {}).get("enabled", False):
+        logger.info("Готово: транскрипт -> %s, конспект -> %s", txt_path, notes_path)
+    else:
+        logger.info("Готово: транскрипт -> %s", txt_path)
     return 0
 
 
